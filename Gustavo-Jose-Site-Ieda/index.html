@@ -1,0 +1,2279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola Estadual Ieda Baggio Mayer — Cascavel PR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Space Grotesk', 'sans-serif'],
+                        body: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0a0e27',
+                            navy: '#111540',
+                            blue: '#1e3a8a',
+                            teal: '#06d6a0',
+                            cyan: '#00c9db',
+                            orange: '#ff6b35',
+                            coral: '#ff8c5a',
+                            gold: '#fbbf24',
+                            purple: '#8b5cf6',
+                            pink: '#ec4899',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-body bg-brand-dark text-white overflow-x-hidden">
+
+    <!-- ========== PRELOADER ========== -->
+    <div id="preloader" class="fixed inset-0 z-[9999] bg-brand-dark flex flex-col items-center justify-center">
+        <div class="preloader-logo mb-8">
+            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-teal to-brand-cyan flex items-center justify-center mb-4 mx-auto preloader-icon">
+                <i class="fas fa-graduation-cap text-brand-dark text-3xl"></i>
+            </div>
+            <p class="text-white/60 text-sm tracking-[0.3em] uppercase font-medium">Carregando</p>
+        </div>
+        <div class="preloader-bar w-48 h-1 bg-white/10 rounded-full overflow-hidden">
+            <div class="preloader-progress h-full bg-gradient-to-r from-brand-teal to-brand-cyan rounded-full"></div>
+        </div>
+    </div>
+
+    <!-- ========== CURSOR PERSONALIZADO ========== -->
+    <div id="cursor" class="cursor-dot hidden lg:block"></div>
+    <div id="cursorOutline" class="cursor-outline hidden lg:block"></div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#inicio" class="flex items-center gap-3 group cursor-pointer">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-teal to-brand-cyan flex items-center justify-center group-hover:shadow-lg group-hover:shadow-brand-teal/30 transition-all duration-300">
+                        <i class="fas fa-graduation-cap text-brand-dark text-lg"></i>
+                    </div>
+                    <div class="hidden sm:block">
+                        <p class="text-white font-display font-bold text-sm leading-tight">Ieda Baggio</p>
+                        <p class="text-brand-teal text-[10px] tracking-[0.2em] uppercase font-medium">Mayer</p>
+                    </div>
+                </a>
+                <div class="hidden lg:flex items-center gap-1">
+                    <a href="#inicio" class="nav-link active">Início</a>
+                    <a href="#sobre" class="nav-link">Sobre</a>
+                    <a href="#estrutura" class="nav-link">Estrutura</a>
+                    <a href="#ensino" class="nav-link">Ensino</a>
+                    <a href="#noticias" class="nav-link">Notícias</a>
+                    <a href="#galeria" class="nav-link">Galeria</a>
+                    <a href="#depoimentos" class="nav-link">Depoimentos</a>
+                    <a href="#contato" class="nav-link">Contato</a>
+                </div>
+                <div class="flex items-center gap-3">
+                    <a href="#contato" class="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-brand-orange to-brand-coral text-white font-semibold text-sm px-6 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-brand-orange/30 hover:scale-105 cursor-pointer">
+                        <i class="fas fa-phone-alt text-xs"></i> Matrículas 2025
+                    </a>
+                    <button id="menuToggle" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 cursor-pointer">
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                        <span class="hamburger-line"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== MOBILE MENU ========== -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-brand-dark/98 backdrop-blur-2xl translate-x-full transition-transform duration-700 ease-out lg:hidden flex flex-col items-center justify-center">
+        <div class="flex flex-col items-center gap-5">
+            <a href="#inicio" class="mobile-nav-link">Início</a>
+            <a href="#sobre" class="mobile-nav-link">Sobre</a>
+            <a href="#estrutura" class="mobile-nav-link">Estrutura</a>
+            <a href="#ensino" class="mobile-nav-link">Ensino</a>
+            <a href="#noticias" class="mobile-nav-link">Notícias</a>
+            <a href="#galeria" class="mobile-nav-link">Galeria</a>
+            <a href="#depoimentos" class="mobile-nav-link">Depoimentos</a>
+            <a href="#contato" class="mobile-nav-link">Contato</a>
+            <a href="#contato" class="mt-6 bg-gradient-to-r from-brand-orange to-brand-coral text-white font-semibold px-10 py-3.5 rounded-full text-sm">Matrículas Abertas</a>
+        </div>
+    </div>
+
+    <!-- ========== HERO ========== -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Fundo animado -->
+        <div class="absolute inset-0 hero-gradient-bg"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(6,214,160,0.12),transparent_60%)]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(0,201,219,0.08),transparent_50%)]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_80%,rgba(255,107,53,0.06),transparent_50%)]"></div>
+
+        <!-- Partículas -->
+        <canvas id="heroCanvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <!-- Grid decorativo -->
+        <div class="absolute inset-0 hero-grid opacity-[0.03]"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+            <div class="hero-badge inline-flex items-center gap-2.5 bg-white/[0.06] backdrop-blur-md border border-white/10 rounded-full px-6 py-2.5 mb-8">
+                <span class="relative flex h-2.5 w-2.5">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-teal opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-teal"></span>
+                </span>
+                <span class="text-white/80 text-sm font-medium">Matrículas Abertas 2025 — Vagas Limitadas</span>
+            </div>
+
+            <h1 class="hero-title font-display text-5xl sm:text-6xl md:text-7xl lg:text-[6.5rem] font-bold leading-[0.92] tracking-tight mb-8">
+                <span class="block text-white">Escola Estadual</span>
+                <span class="block mt-2">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal via-brand-cyan to-brand-teal bg-[length:200%_auto] animate-gradient-x">Ieda Baggio</span>
+                </span>
+                <span class="block mt-2 text-white/90">Mayer</span>
+            </h1>
+
+            <p class="hero-subtitle text-white/50 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                Excelência em educação pública em Cascavel, Paraná. Formando cidadãos preparados para transformar o mundo há mais de 30 anos.
+            </p>
+
+            <div class="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#sobre" class="group relative inline-flex items-center gap-3 bg-gradient-to-r from-brand-teal to-brand-cyan text-brand-dark font-bold px-10 py-4 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-brand-teal/25 hover:scale-105 overflow-hidden cursor-pointer">
+                    <span class="relative z-10">Conheça Nossa Escola</span>
+                    <i class="fas fa-arrow-right text-sm relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                </a>
+                <a href="#contato" class="inline-flex items-center gap-3 bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-md text-white border border-white/10 hover:border-white/20 font-medium px-10 py-4 rounded-full transition-all duration-300 cursor-pointer">
+                    <i class="fas fa-play-circle text-brand-teal text-sm"></i>
+                    Tour Virtual
+                </a>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+                <span class="text-white/25 text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+                <div class="w-6 h-10 border-2 border-white/15 rounded-full flex items-start justify-center p-1.5">
+                    <div class="w-1.5 h-3 bg-brand-teal rounded-full animate-scroll-down"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== STATS BAR ========== -->
+    <section class="relative z-10 -mt-20 px-4 pb-8">
+        <div class="max-w-6xl mx-auto">
+            <div class="stats-container bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-10 shadow-2xl shadow-black/20">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
+                    <div class="stat-item text-center group">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-teal/20 to-brand-cyan/20 border border-brand-teal/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-teal/40 transition-all duration-300">
+                            <i class="fas fa-user-graduate text-brand-teal text-xl"></i>
+                        </div>
+                        <p class="text-4xl md:text-5xl font-display font-bold text-white stat-number" data-target="850">0</p>
+                        <p class="text-white/40 text-sm mt-1.5 font-medium">Alunos</p>
+                    </div>
+                    <div class="stat-item text-center group">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-orange/20 to-brand-coral/20 border border-brand-orange/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-orange/40 transition-all duration-300">
+                            <i class="fas fa-chalkboard-teacher text-brand-orange text-xl"></i>
+                        </div>
+                        <p class="text-4xl md:text-5xl font-display font-bold text-white stat-number" data-target="65">0</p>
+                        <p class="text-white/40 text-sm mt-1.5 font-medium">Professores</p>
+                    </div>
+                    <div class="stat-item text-center group">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-purple/20 to-brand-pink/20 border border-brand-purple/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-purple/40 transition-all duration-300">
+                            <i class="fas fa-trophy text-brand-purple text-xl"></i>
+                        </div>
+                        <p class="text-4xl md:text-5xl font-display font-bold text-white stat-number" data-target="30">0</p>
+                        <p class="text-white/40 text-sm mt-1.5 font-medium">Anos de História</p>
+                    </div>
+                    <div class="stat-item text-center group">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-gold/20 to-yellow-500/20 border border-brand-gold/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-gold/40 transition-all duration-300">
+                            <i class="fas fa-award text-brand-gold text-xl"></i>
+                        </div>
+                        <p class="text-4xl md:text-5xl font-display font-bold text-white"><span class="stat-number" data-target="98">0</span>%</p>
+                        <p class="text-white/40 text-sm mt-1.5 font-medium">Aprovação</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SOBRE ========== -->
+    <section id="sobre" class="py-28 md:py-36 px-4 relative">
+        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-teal/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="reveal-img relative order-2 lg:order-1">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/30">
+                        <img src="https://picsum.photos/seed/modern-school-class/800/900.jpg" alt="Escola Ieda Baggio Mayer" class="w-full h-[450px] md:h-[550px] object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent"></div>
+                    </div>
+                    <!-- Card flutuante 1 -->
+                    <div class="absolute -bottom-6 -left-4 md:-left-8 bg-brand-navy/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-xl flex items-center justify-center">
+                                <i class="fas fa-star text-brand-dark text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="font-display font-bold text-white">Destaque SEED</p>
+                                <p class="text-white/40 text-xs">Escola Referência 2024</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Card flutuante 2 -->
+                    <div class="absolute -top-4 -right-4 md:-right-8 bg-gradient-to-br from-brand-orange to-brand-coral rounded-2xl p-4 shadow-2xl shadow-brand-orange/20">
+                        <p class="font-display font-bold text-white text-3xl">30+</p>
+                        <p class="text-white/80 text-xs font-medium">Anos de Tradição</p>
+                    </div>
+                    <!-- Decoração -->
+                    <div class="absolute -bottom-8 -right-8 w-32 h-32 border-2 border-brand-teal/20 rounded-3xl -z-10"></div>
+                    <div class="absolute -top-8 -left-8 w-24 h-24 border-2 border-brand-orange/20 rounded-3xl -z-10"></div>
+                </div>
+
+                <div class="order-1 lg:order-2">
+                    <div class="reveal-text">
+                        <span class="inline-flex items-center gap-2 text-brand-teal font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                            <span class="w-8 h-[2px] bg-brand-teal"></span> Sobre Nós
+                        </span>
+                        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.05] mb-8">
+                            Tradição que <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-cyan">transforma</span> vidas
+                        </h2>
+                    </div>
+                    <div class="reveal-text space-y-5 text-white/50 leading-relaxed text-[15px]">
+                        <p>A <strong class="text-white/80">Escola Estadual Ieda Baggio Mayer</strong> é uma instituição pública de ensino localizada em Cascavel, no oeste do Paraná. Fundada com o propósito de oferecer educação de qualidade, tornou-se ao longo das décadas uma das escolas mais respeitadas da região.</p>
+                        <p>Nossa proposta pedagógica vai além do conteúdo curricular: investimos na formação integral dos estudantes, promovendo projetos de inclusão, cultura, esporte e tecnologia que preparam os jovens para os desafios do século XXI.</p>
+                        <p>Com uma equipe de educadores altamente qualificada e comprometida, a escola mantém índices de aprovação e desempenho acima da média estadual, sendo referência em resultados no ENEM e em olimpíadas de conhecimento.</p>
+                    </div>
+                    <div class="reveal-text grid grid-cols-2 gap-4 mt-10">
+                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-teal/30 transition-colors duration-300">
+                            <i class="fas fa-eye text-brand-teal text-lg mb-3"></i>
+                            <h4 class="font-display font-bold text-white text-sm mb-1">Visão</h4>
+                            <p class="text-white/35 text-xs leading-relaxed">Ser referência nacional em educação pública transformadora.</p>
+                        </div>
+                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-orange/30 transition-colors duration-300">
+                            <i class="fas fa-bullseye text-brand-orange text-lg mb-3"></i>
+                            <h4 class="font-display font-bold text-white text-sm mb-1">Missão</h4>
+                            <p class="text-white/35 text-xs leading-relaxed">Educar para a vida com qualidade, inclusão e inovação.</p>
+                        </div>
+                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-purple/30 transition-colors duration-300">
+                            <i class="fas fa-heart text-brand-purple text-lg mb-3"></i>
+                            <h4 class="font-display font-bold text-white text-sm mb-1">Valores</h4>
+                            <p class="text-white/35 text-xs leading-relaxed">Ética, respeito, responsabilidade e compromisso social.</p>
+                        </div>
+                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-cyan/30 transition-colors duration-300">
+                            <i class="fas fa-handshake text-brand-cyan text-lg mb-3"></i>
+                            <h4 class="font-display font-bold text-white text-sm mb-1">Comunidade</h4>
+                            <p class="text-white/35 text-xs leading-relaxed">Parceria forte entre escola, família e sociedade.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ESTRUTURA ========== -->
+    <section id="estrutura" class="py-28 md:py-36 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/50 via-brand-dark to-brand-dark"></div>
+        <div class="absolute top-1/2 left-0 w-[600px] h-[600px] bg-brand-purple/5 rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-brand-teal/5 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3"></div>
+
+        <div class="relative max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal-text">
+                <span class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                    <span class="w-8 h-[2px] bg-brand-orange"></span> Infraestrutura <span class="w-8 h-[2px] bg-brand-orange"></span>
+                </span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                    Espaços que <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-coral">inspiram</span>
+                </h2>
+                <p class="text-white/40 mt-5 max-w-2xl mx-auto text-[15px]">Infraestrutura moderna e completa para proporcionar a melhor experiência de aprendizagem.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-teal/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-teal/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-teal/20">
+                            <i class="fas fa-flask text-brand-dark text-xl"></i>
+                        </div>
+                        <h3 class="text-white text-xl font-display font-bold mb-3">Laboratórios</h3>
+                        <p class="text-white/40 text-sm leading-relaxed">Laboratórios de Ciências e Informática totalmente equipados para práticas pedagógicas inovadoras.</p>
+                    </div>
+                </div>
+
+                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-orange/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-orange/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-orange to-brand-coral rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-orange/20">
+                            <i class="fas fa-book-open text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-white text-xl font-display font-bold mb-3">Biblioteca</h3>
+                        <p class="text-white/40 text-sm leading-relaxed">Acervo com milhares de títulos, espaço de leitura acolhedor e área de estudos colaborativos.</p>
+                    </div>
+                </div>
+
+                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-purple/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-purple/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-purple to-brand-pink rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-purple/20">
+                            <i class="fas fa-futbol text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-white text-xl font-display font-bold mb-3">Quadras Esportivas</h3>
+                        <p class="text-white/40 text-sm leading-relaxed">Quadras poliesportivas cobertas e descobertas para Educação Física e competições.</p>
+                    </div>
+                </div>
+
+                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-cyan/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-cyan/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-cyan to-blue-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-cyan/20">
+                            <i class="fas fa-theater-masks text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-white text-xl font-display font-bold mb-3">Auditório</h3>
+                        <p class="text-white/40 text-sm leading-relaxed">Espaço multifuncional para apresentações, palestras e eventos culturais com capacidade para 300 pessoas.</p>
+                    </div>
+                </div>
+
+                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-gold/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-gold to-yellow-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-gold/20">
+                            <i class="fas fa-utensils text-brand-dark text-xl"></i>
+                        </div>
+                        <h3 class="text-white text-xl font-display font-bold mb-3">Refeitório</h3>
+                        <p class="text-white/40 text-sm leading-relaxed">Refeitório amplo com merenda escolar nutricionalmente balanceada, supervisionada por nutricionista.</p>
+                    </div>
+                </div>
+
+                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-pink/30 transition-all duration-500 cursor-pointer">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-pink/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    <div class="relative">
+                        <div class="w-16 h-16 bg-gradient-to-br from-brand-pink to-rose-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-pink/20">
+                            <i class="fas fa-wifi text-white text-xl"></i>
+                        </div>
+                        <h3 class="text-white text-xl font-display font-bold mb-3">Tecnologia</h3>
+                        <p class="text-white/40 text-sm leading-relaxed">Wi-Fi em todos os ambientes, projetores multimídia e lousas digitais interativas nas salas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ENSINO ========== -->
+    <section id="ensino" class="py-28 md:py-36 px-4 relative">
+        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-orange/5 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal-text">
+                <span class="inline-flex items-center gap-2 text-brand-teal font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                    <span class="w-8 h-[2px] bg-brand-teal"></span> Modalidades <span class="w-8 h-[2px] bg-brand-teal"></span>
+                </span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                    Níveis de <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-cyan">Ensino</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Fundamental -->
+                <div class="ensino-card reveal-text group relative bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-teal/30 transition-all duration-500">
+                    <div class="h-1.5 bg-gradient-to-r from-brand-teal to-brand-cyan"></div>
+                    <div class="p-8 md:p-10">
+                        <div class="w-20 h-20 bg-brand-teal/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand-teal group-hover:scale-110 transition-all duration-300">
+                            <i class="fas fa-child text-brand-teal text-3xl group-hover:text-brand-dark transition-colors duration-300"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-4">Ensino Fundamental</h3>
+                        <p class="text-white/40 text-sm leading-relaxed mb-8">Do 6º ao 9º ano com foco no desenvolvimento cognitivo, social e emocional dos adolescentes.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> 6º ao 9º Ano</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Turnos Manhã e Tarde</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Projeto de Leitura</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Aulas de Reforço</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Olimpíadas de Conhecimento</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Médio -->
+                <div class="ensino-card reveal-text group relative bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-orange/30 transition-all duration-500 md:-translate-y-6 shadow-2xl shadow-brand-orange/5">
+                    <div class="h-1.5 bg-gradient-to-r from-brand-orange to-brand-coral"></div>
+                    <div class="absolute top-6 right-6 bg-gradient-to-r from-brand-orange to-brand-coral text-white text-[10px] font-bold px-4 py-1.5 rounded-full tracking-wider uppercase">Mais Procurado</div>
+                    <div class="p-8 md:p-10">
+                        <div class="w-20 h-20 bg-brand-orange/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand-orange group-hover:scale-110 transition-all duration-300">
+                            <i class="fas fa-user-graduate text-brand-orange text-3xl group-hover:text-white transition-colors duration-300"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-4">Ensino Médio</h3>
+                        <p class="text-white/40 text-sm leading-relaxed mb-8">1ª a 3ª série com preparação completa para ENEM, vestibulares e o mercado de trabalho.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> 1ª a 3ª Série</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Preparação ENEM</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Turnos Manhã e Noite</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Itinerários Formativos</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Simulados Periódicos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- EJA -->
+                <div class="ensino-card reveal-text group relative bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-purple/30 transition-all duration-500">
+                    <div class="h-1.5 bg-gradient-to-r from-brand-purple to-brand-pink"></div>
+                    <div class="p-8 md:p-10">
+                        <div class="w-20 h-20 bg-brand-purple/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand-purple group-hover:scale-110 transition-all duration-300">
+                            <i class="fas fa-users text-brand-purple text-3xl group-hover:text-white transition-colors duration-300"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-white mb-4">EJA</h3>
+                        <p class="text-white/40 text-sm leading-relaxed mb-8">Educação de Jovens e Adultos para quem busca retomar os estudos em um ambiente acolhedor.</p>
+                        <ul class="space-y-4">
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Fases I e II</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Turno Noturno</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Material Didático Incluso</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Acolhimento Personalizado</li>
+                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Certificação Reconhecida</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MARQUEE ========== -->
+    <section class="py-6 border-y border-white/[0.06] overflow-hidden">
+        <div class="marquee-track flex items-center gap-12 whitespace-nowrap">
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Educação</span>
+            <span class="text-brand-teal/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Inovação</span>
+            <span class="text-brand-orange/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Cultura</span>
+            <span class="text-brand-purple/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Esporte</span>
+            <span class="text-brand-cyan/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Tecnologia</span>
+            <span class="text-brand-pink/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Comunidade</span>
+            <span class="text-brand-gold/30 text-4xl">&#9670;</span>
+            <!-- Duplicado para loop -->
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Educação</span>
+            <span class="text-brand-teal/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Inovação</span>
+            <span class="text-brand-orange/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Cultura</span>
+            <span class="text-brand-purple/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Esporte</span>
+            <span class="text-brand-cyan/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Tecnologia</span>
+            <span class="text-brand-pink/30 text-4xl">&#9670;</span>
+            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Comunidade</span>
+            <span class="text-brand-gold/30 text-4xl">&#9670;</span>
+        </div>
+    </section>
+
+    <!-- ========== NOTÍCIAS ========== -->
+    <section id="noticias" class="py-28 md:py-36 px-4 relative">
+        <div class="absolute top-0 left-1/2 w-[800px] h-[400px] bg-brand-teal/3 rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-7xl mx-auto relative">
+            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+                <div class="reveal-text">
+                    <span class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                        <span class="w-8 h-[2px] bg-brand-orange"></span> Fique por Dentro
+                    </span>
+                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                        Últimas <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-coral">Notícias</span>
+                    </h2>
+                </div>
+                <a href="#" class="reveal-text inline-flex items-center gap-2 text-brand-teal font-semibold hover:text-white transition-colors group text-sm cursor-pointer">
+                    Ver todas <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </a>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="news-card reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-teal/30 transition-all duration-500 cursor-pointer">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://picsum.photos/seed/science-fair-2024/600/400.jpg" alt="Feira de Ciências" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-brand-teal text-brand-dark text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider uppercase">Evento</div>
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center gap-4 text-xs text-white/30 mb-4">
+                            <span><i class="far fa-calendar mr-1.5"></i>15 Nov 2024</span>
+                            <span><i class="far fa-clock mr-1.5"></i>3 min</span>
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-white mb-3 group-hover:text-brand-teal transition-colors leading-tight">Feira de Ciências 2024 supera expectativas com mais de 50 projetos</h3>
+                        <p class="text-white/35 text-sm leading-relaxed">Alunos apresentaram projetos inovadores nas áreas de ciências exatas, biológicas e humanas para a comunidade.</p>
+                    </div>
+                </article>
+
+                <article class="news-card reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-orange/30 transition-all duration-500 cursor-pointer">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://picsum.photos/seed/school-sports-win/600/400.jpg" alt="Olimpíada Escolar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-brand-orange text-white text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider uppercase">Esportes</div>
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center gap-4 text-xs text-white/30 mb-4">
+                            <span><i class="far fa-calendar mr-1.5"></i>08 Nov 2024</span>
+                            <span><i class="far fa-clock mr-1.5"></i>2 min</span>
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-white mb-3 group-hover:text-brand-orange transition-colors leading-tight">Alunos conquistam medalhas na Olimpíada Escolar de Cascavel</h3>
+                        <p class="text-white/35 text-sm leading-relaxed">Ouro no futsal e prata no vôlei na competição que reuniu 20 escolas da região.</p>
+                    </div>
+                </article>
+
+                <article class="news-card reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-purple/30 transition-all duration-500 cursor-pointer">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="https://picsum.photos/seed/enem-exam-prep/600/400.jpg" alt="Simulado ENEM" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
+                        <div class="absolute top-4 left-4 bg-brand-purple text-white text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider uppercase">Acadêmico</div>
+                    </div>
+                    <div class="p-7">
+                        <div class="flex items-center gap-4 text-xs text-white/30 mb-4">
+                            <span><i class="far fa-calendar mr-1.5"></i>01 Nov 2024</span>
+                            <span><i class="far fa-clock mr-1.5"></i>4 min</span>
+                        </div>
+                        <h3 class="text-lg font-display font-bold text-white mb-3 group-hover:text-brand-purple transition-colors leading-tight">Simulado ENEM prepara turma do 3º ano para o exame nacional</h3>
+                        <p class="text-white/35 text-sm leading-relaxed">Simulado completo com correção individualizada e plano de estudos personalizado para cada aluno.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALERIA ========== -->
+    <section id="galeria" class="py-28 md:py-36 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/30 via-brand-dark to-brand-dark"></div>
+        <div class="relative max-w-7xl mx-auto">
+            <div class="text-center mb-20 reveal-text">
+                <span class="inline-flex items-center gap-2 text-brand-purple font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                    <span class="w-8 h-[2px] bg-brand-purple"></span> Momentos <span class="w-8 h-[2px] bg-brand-purple"></span>
+                </span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                    Nossa <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-pink">Galeria</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px] md:auto-rows-[220px]">
+                <div class="gallery-item row-span-2 rounded-2xl overflow-hidden group cursor-pointer relative">
+                    <img src="https://picsum.photos/seed/school-building-front/500/800.jpg" alt="Fachada" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                    <img src="https://picsum.photos/seed/school-library-books/500/400.jpg" alt="Biblioteca" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                    <img src="https://picsum.photos/seed/basketball-court-school/500/400.jpg" alt="Quadra" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item row-span-2 rounded-2xl overflow-hidden group cursor-pointer relative">
+                    <img src="https://picsum.photos/seed/green-school-garden/500/800.jpg" alt="Área verde" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                    <img src="https://picsum.photos/seed/art-class-painting/500/400.jpg" alt="Aula de arte" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                    </div>
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                    <img src="https://picsum.photos/seed/computer-lab-students/500/400.jpg" alt="Lab informática" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== DEPOIMENTOS ========== -->
+    <section id="depoimentos" class="py-28 md:py-36 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(255,107,53,0.06),transparent_60%)]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(6,214,160,0.06),transparent_60%)]"></div>
+        <div class="max-w-7xl mx-auto relative">
+            <div class="text-center mb-20 reveal-text">
+                <span class="inline-flex items-center gap-2 text-brand-gold font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                    <span class="w-8 h-[2px] bg-brand-gold"></span> Depoimentos <span class="w-8 h-[2px] bg-brand-gold"></span>
+                </span>
+                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                    O que dizem sobre <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-400">nós</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 hover:border-brand-teal/30 transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 text-[120px] font-display font-bold text-white/[0.02] leading-none -mt-4 -mr-4">"</div>
+                    <div class="flex gap-1 mb-5">
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-8">"Estudei na Ieda Baggio Mayer do 6º ano ao Ensino Médio. A escola mudou minha trajetória. Os professores acreditaram em mim e me ajudaram a conquistar uma vaga na Universidade Federal do Paraná. Sou eternamente grata!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-full flex items-center justify-center text-brand-dark font-bold text-sm">MA</div>
+                        <div>
+                            <p class="text-white font-display font-bold text-sm">Maria Aparecida</p>
+                            <p class="text-white/30 text-xs">Ex-aluna — Engenharia Civil UFPR</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 hover:border-brand-orange/30 transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 text-[120px] font-display font-bold text-white/[0.02] leading-none -mt-4 -mr-4">"</div>
+                    <div class="flex gap-1 mb-5">
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-8">"Como mãe, me sinto segura. A diretoria é sempre acessível, as professoras são dedicadas e meu filho sempre chega em casa animado. A escola é como uma segunda família para ele. Recomendo de olhos fechados!"</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand-orange to-brand-coral rounded-full flex items-center justify-center text-white font-bold text-sm">RS</div>
+                        <div>
+                            <p class="text-white font-display font-bold text-sm">Rosane Souza</p>
+                            <p class="text-white/30 text-xs">Mãe de aluno — 7º ano</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 hover:border-brand-purple/30 transition-all duration-500 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 text-[120px] font-display font-bold text-white/[0.02] leading-none -mt-4 -mr-4">"</div>
+                    <div class="flex gap-1 mb-5">
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                        <i class="fas fa-star-half-alt text-brand-gold text-sm"></i>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-8">"Trabalho aqui há 12 anos e posso afirmar: é um lugar especial. A equipe é unida, os alunos receptivos e sempre buscamos inovar. Ver meus alunos crescendo e se realizando é a maior recompensa."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-brand-purple to-brand-pink rounded-full flex items-center justify-center text-white font-bold text-sm">LO</div>
+                        <div>
+                            <p class="text-white font-display font-bold text-sm">Prof. Lucas Oliveira</p>
+                            <p class="text-white/30 text-xs">Professor de Matemática — 15 anos</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTATO ========== -->
+    <section id="contato" class="py-28 md:py-36 px-4 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/40 via-brand-dark to-brand-dark"></div>
+        <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-brand-teal/5 rounded-full blur-[150px] translate-x-1/3 translate-y-1/3"></div>
+        <div class="relative max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
+                <!-- Info -->
+                <div class="lg:col-span-2 reveal-text">
+                    <span class="inline-flex items-center gap-2 text-brand-teal font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                        <span class="w-8 h-[2px] bg-brand-teal"></span> Contato
+                    </span>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+                        Vamos <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-cyan">conversar</span>
+                    </h2>
+                    <p class="text-white/40 leading-relaxed mb-10 text-[15px]">Dúvidas sobre matrículas, horários ou projetos? Estamos sempre prontos para ajudar você e sua família.</p>
+
+                    <div class="space-y-7">
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-14 h-14 bg-brand-teal/10 border border-brand-teal/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-teal/20 transition-colors">
+                                <i class="fas fa-map-marker-alt text-brand-teal"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-white text-sm mb-1">Endereço</h4>
+                                <p class="text-white/35 text-sm leading-relaxed">Rua das Flores, s/n<br>Jardim Paulista — Cascavel PR<br>CEP: 85812-000</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-14 h-14 bg-brand-orange/10 border border-brand-orange/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-orange/20 transition-colors">
+                                <i class="fas fa-phone-alt text-brand-orange"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-white text-sm mb-1">Telefone</h4>
+                                <p class="text-white/35 text-sm">(45) 3333-0000<br>(45) 99999-0000 (WhatsApp)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-14 h-14 bg-brand-purple/10 border border-brand-purple/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-purple/20 transition-colors">
+                                <i class="fas fa-envelope text-brand-purple"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-white text-sm mb-1">E-mail</h4>
+                                <p class="text-white/35 text-sm">contato@iedabaggiomayer.pr.gov.br</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 group">
+                            <div class="w-14 h-14 bg-brand-cyan/10 border border-brand-cyan/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-cyan/20 transition-colors">
+                                <i class="fas fa-clock text-brand-cyan"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-display font-bold text-white text-sm mb-1">Horário</h4>
+                                <p class="text-white/35 text-sm">Seg a Sex: 7h30 — 17h30<br>Sáb: 8h — 12h (matrículas)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div class="lg:col-span-3 reveal-text">
+                    <form id="contactForm" class="bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-3xl p-8 md:p-10">
+                        <h3 class="font-display text-xl font-bold text-white mb-8">Envie sua mensagem</h3>
+                        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                            <div>
+                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Nome Completo *</label>
+                                <input type="text" required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="Seu nome">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">CPF do Aluno</label>
+                                <input type="text" class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="000.000.000-00">
+                            </div>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                            <div>
+                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">E-mail *</label>
+                                <input type="email" required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="seu@email.com">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Telefone *</label>
+                                <input type="tel" required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="(45) 99999-0000">
+                            </div>
+                        </div>
+                        <div class="mb-5">
+                            <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Assunto *</label>
+                            <select required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white/40 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all appearance-none cursor-pointer">
+                                <option value="">Selecione um assunto</option>
+                                <option>Matrículas</option>
+                                <option>Documentação</option>
+                                <option>Horários de Aula</option>
+                                <option>Transferência</option>
+                                <option>Eventos</option>
+                                <option>Outro</option>
+                            </select>
+                        </div>
+                        <div class="mb-8">
+                            <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Mensagem *</label>
+                            <textarea required rows="4" class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all resize-none" placeholder="Escreva sua mensagem aqui..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-brand-teal to-brand-cyan text-brand-dark font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-brand-teal/20 hover:scale-[1.02] flex items-center justify-center gap-2 text-sm tracking-wide uppercase cursor-pointer">
+                            <i class="fas fa-paper-plane text-xs"></i> Enviar Mensagem
+                        </button>
+                        <div id="formSuccess" class="hidden mt-5 bg-brand-teal/10 border border-brand-teal/30 text-brand-teal text-sm rounded-xl p-4 text-center font-medium">
+                            <i class="fas fa-check-circle mr-1.5"></i> Mensagem enviada com sucesso! Retornaremos em breve.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MAPA ========== -->
+    <section class="relative h-[400px] bg-white/5">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3603.5!2d-53.45!3d-24.96!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU3JzM2LjAiUyA1M8KwMjcnMDAuMCJX!5e0!3m2!1spt-BR!2sbr!4v1" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(0.8) contrast(1.2);" allowfullscreen="" loading="lazy" class="transition-all duration-700"></iframe>
+        <div class="absolute top-6 left-6 bg-brand-dark/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-lg flex items-center justify-center">
+                    <i class="fas fa-map-marker-alt text-brand-dark text-sm"></i>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-white text-sm">E.E. Ieda Baggio Mayer</p>
+                    <p class="text-white/40 text-xs">Cascavel — Paraná</p>
+                </div><!DOCTYPE html>
+                <html lang="pt-BR">
+                <head>
+                    <meta charset="UTF-8">
+                    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <title>Escola Estadual Ieda Baggio Mayer — Cascavel PR</title>
+                    <script src="https://cdn.tailwindcss.com"></script>
+                    <link rel="preconnect" href="https://fonts.googleapis.com">
+                    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+                    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+                    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+                    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+                    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+                    <link rel="stylesheet" href="style.css">
+                    <script>
+                        tailwind.config = {
+                            theme: {
+                                extend: {
+                                    fontFamily: {
+                                        display: ['Space Grotesk', 'sans-serif'],
+                                        body: ['Outfit', 'sans-serif'],
+                                    },
+                                    colors: {
+                                        brand: {
+                                            dark: '#0a0e27',
+                                            navy: '#111540',
+                                            blue: '#1e3a8a',
+                                            teal: '#06d6a0',
+                                            cyan: '#00c9db',
+                                            orange: '#ff6b35',
+                                            coral: '#ff8c5a',
+                                            gold: '#fbbf24',
+                                            purple: '#8b5cf6',
+                                            pink: '#ec4899',
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    </script>
+                </head>
+                <body class="font-body bg-brand-dark text-white overflow-x-hidden">
+                
+                    <!-- ========== PRELOADER ========== -->
+                    <div id="preloader" class="fixed inset-0 z-[9999] bg-brand-dark flex flex-col items-center justify-center">
+                        <div class="preloader-logo mb-8">
+                            <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-teal to-brand-cyan flex items-center justify-center mb-4 mx-auto preloader-icon">
+                                <i class="fas fa-graduation-cap text-brand-dark text-3xl"></i>
+                            </div>
+                            <p class="text-white/60 text-sm tracking-[0.3em] uppercase font-medium">Carregando</p>
+                        </div>
+                        <div class="preloader-bar w-48 h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div class="preloader-progress h-full bg-gradient-to-r from-brand-teal to-brand-cyan rounded-full"></div>
+                        </div>
+                    </div>
+                
+                    <!-- ========== CURSOR PERSONALIZADO ========== -->
+                    <div id="cursor" class="cursor-dot hidden lg:block"></div>
+                    <div id="cursorOutline" class="cursor-outline hidden lg:block"></div>
+                
+                    <!-- ========== NAVBAR ========== -->
+                    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex items-center justify-between h-20">
+                                <a href="#inicio" class="flex items-center gap-3 group cursor-pointer">
+                                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-teal to-brand-cyan flex items-center justify-center group-hover:shadow-lg group-hover:shadow-brand-teal/30 transition-all duration-300">
+                                        <i class="fas fa-graduation-cap text-brand-dark text-lg"></i>
+                                    </div>
+                                    <div class="hidden sm:block">
+                                        <p class="text-white font-display font-bold text-sm leading-tight">Ieda Baggio</p>
+                                        <p class="text-brand-teal text-[10px] tracking-[0.2em] uppercase font-medium">Mayer</p>
+                                    </div>
+                                </a>
+                                <div class="hidden lg:flex items-center gap-1">
+                                    <a href="#inicio" class="nav-link active">Início</a>
+                                    <a href="#sobre" class="nav-link">Sobre</a>
+                                    <a href="#estrutura" class="nav-link">Estrutura</a>
+                                    <a href="#ensino" class="nav-link">Ensino</a>
+                                    <a href="#noticias" class="nav-link">Notícias</a>
+                                    <a href="#galeria" class="nav-link">Galeria</a>
+                                    <a href="#depoimentos" class="nav-link">Depoimentos</a>
+                                    <a href="#contato" class="nav-link">Contato</a>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <a href="#contato" class="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-brand-orange to-brand-coral text-white font-semibold text-sm px-6 py-2.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-brand-orange/30 hover:scale-105 cursor-pointer">
+                                        <i class="fas fa-phone-alt text-xs"></i> Matrículas 2025
+                                    </a>
+                                    <button id="menuToggle" class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5 cursor-pointer">
+                                        <span class="hamburger-line"></span>
+                                        <span class="hamburger-line"></span>
+                                        <span class="hamburger-line"></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+                
+                    <!-- ========== MOBILE MENU ========== -->
+                    <div id="mobileMenu" class="fixed inset-0 z-40 bg-brand-dark/98 backdrop-blur-2xl translate-x-full transition-transform duration-700 ease-out lg:hidden flex flex-col items-center justify-center">
+                        <div class="flex flex-col items-center gap-5">
+                            <a href="#inicio" class="mobile-nav-link">Início</a>
+                            <a href="#sobre" class="mobile-nav-link">Sobre</a>
+                            <a href="#estrutura" class="mobile-nav-link">Estrutura</a>
+                            <a href="#ensino" class="mobile-nav-link">Ensino</a>
+                            <a href="#noticias" class="mobile-nav-link">Notícias</a>
+                            <a href="#galeria" class="mobile-nav-link">Galeria</a>
+                            <a href="#depoimentos" class="mobile-nav-link">Depoimentos</a>
+                            <a href="#contato" class="mobile-nav-link">Contato</a>
+                            <a href="#contato" class="mt-6 bg-gradient-to-r from-brand-orange to-brand-coral text-white font-semibold px-10 py-3.5 rounded-full text-sm">Matrículas Abertas</a>
+                        </div>
+                    </div>
+                
+                    <!-- ========== HERO ========== -->
+                    <section id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+                        <!-- Fundo animado -->
+                        <div class="absolute inset-0 hero-gradient-bg"></div>
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_50%,rgba(6,214,160,0.12),transparent_60%)]"></div>
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,rgba(0,201,219,0.08),transparent_50%)]"></div>
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_60%_80%,rgba(255,107,53,0.06),transparent_50%)]"></div>
+                
+                        <!-- Partículas -->
+                        <canvas id="heroCanvas" class="absolute inset-0 w-full h-full"></canvas>
+                
+                        <!-- Grid decorativo -->
+                        <div class="absolute inset-0 hero-grid opacity-[0.03]"></div>
+                
+                        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-20">
+                            <div class="hero-badge inline-flex items-center gap-2.5 bg-white/[0.06] backdrop-blur-md border border-white/10 rounded-full px-6 py-2.5 mb-8">
+                                <span class="relative flex h-2.5 w-2.5">
+                                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-teal opacity-75"></span>
+                                    <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-teal"></span>
+                                </span>
+                                <span class="text-white/80 text-sm font-medium">Matrículas Abertas 2025 — Vagas Limitadas</span>
+                            </div>
+                
+                            <h1 class="hero-title font-display text-5xl sm:text-6xl md:text-7xl lg:text-[6.5rem] font-bold leading-[0.92] tracking-tight mb-8">
+                                <span class="block text-white">Escola Estadual</span>
+                                <span class="block mt-2">
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal via-brand-cyan to-brand-teal bg-[length:200%_auto] animate-gradient-x">Ieda Baggio</span>
+                                </span>
+                                <span class="block mt-2 text-white/90">Mayer</span>
+                            </h1>
+                
+                            <p class="hero-subtitle text-white/50 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                                Excelência em educação pública em Cascavel, Paraná. Formando cidadãos preparados para transformar o mundo há mais de 30 anos.
+                            </p>
+                
+                            <div class="hero-buttons flex flex-col sm:flex-row items-center justify-center gap-4">
+                                <a href="#sobre" class="group relative inline-flex items-center gap-3 bg-gradient-to-r from-brand-teal to-brand-cyan text-brand-dark font-bold px-10 py-4 rounded-full transition-all duration-300 hover:shadow-2xl hover:shadow-brand-teal/25 hover:scale-105 overflow-hidden cursor-pointer">
+                                    <span class="relative z-10">Conheça Nossa Escola</span>
+                                    <i class="fas fa-arrow-right text-sm relative z-10 group-hover:translate-x-1 transition-transform"></i>
+                                    <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+                                </a>
+                                <a href="#contato" class="inline-flex items-center gap-3 bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-md text-white border border-white/10 hover:border-white/20 font-medium px-10 py-4 rounded-full transition-all duration-300 cursor-pointer">
+                                    <i class="fas fa-play-circle text-brand-teal text-sm"></i>
+                                    Tour Virtual
+                                </a>
+                            </div>
+                
+                            <!-- Scroll indicator -->
+                            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
+                                <span class="text-white/25 text-[10px] tracking-[0.3em] uppercase">Scroll</span>
+                                <div class="w-6 h-10 border-2 border-white/15 rounded-full flex items-start justify-center p-1.5">
+                                    <div class="w-1.5 h-3 bg-brand-teal rounded-full animate-scroll-down"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== STATS BAR ========== -->
+                    <section class="relative z-10 -mt-20 px-4 pb-8">
+                        <div class="max-w-6xl mx-auto">
+                            <div class="stats-container bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-10 shadow-2xl shadow-black/20">
+                                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-6">
+                                    <div class="stat-item text-center group">
+                                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-teal/20 to-brand-cyan/20 border border-brand-teal/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-teal/40 transition-all duration-300">
+                                            <i class="fas fa-user-graduate text-brand-teal text-xl"></i>
+                                        </div>
+                                        <p class="text-4xl md:text-5xl font-display font-bold text-white stat-number" data-target="850">0</p>
+                                        <p class="text-white/40 text-sm mt-1.5 font-medium">Alunos</p>
+                                    </div>
+                                    <div class="stat-item text-center group">
+                                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-orange/20 to-brand-coral/20 border border-brand-orange/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-orange/40 transition-all duration-300">
+                                            <i class="fas fa-chalkboard-teacher text-brand-orange text-xl"></i>
+                                        </div>
+                                        <p class="text-4xl md:text-5xl font-display font-bold text-white stat-number" data-target="65">0</p>
+                                        <p class="text-white/40 text-sm mt-1.5 font-medium">Professores</p>
+                                    </div>
+                                    <div class="stat-item text-center group">
+                                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-purple/20 to-brand-pink/20 border border-brand-purple/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-purple/40 transition-all duration-300">
+                                            <i class="fas fa-trophy text-brand-purple text-xl"></i>
+                                        </div>
+                                        <p class="text-4xl md:text-5xl font-display font-bold text-white stat-number" data-target="30">0</p>
+                                        <p class="text-white/40 text-sm mt-1.5 font-medium">Anos de História</p>
+                                    </div>
+                                    <div class="stat-item text-center group">
+                                        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-brand-gold/20 to-yellow-500/20 border border-brand-gold/20 flex items-center justify-center group-hover:scale-110 group-hover:border-brand-gold/40 transition-all duration-300">
+                                            <i class="fas fa-award text-brand-gold text-xl"></i>
+                                        </div>
+                                        <p class="text-4xl md:text-5xl font-display font-bold text-white"><span class="stat-number" data-target="98">0</span>%</p>
+                                        <p class="text-white/40 text-sm mt-1.5 font-medium">Aprovação</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== SOBRE ========== -->
+                    <section id="sobre" class="py-28 md:py-36 px-4 relative">
+                        <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-teal/5 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2"></div>
+                        <div class="max-w-7xl mx-auto">
+                            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                                <div class="reveal-img relative order-2 lg:order-1">
+                                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/30">
+                                        <img src="https://picsum.photos/seed/modern-school-class/800/900.jpg" alt="Escola Ieda Baggio Mayer" class="w-full h-[450px] md:h-[550px] object-cover">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 via-transparent to-transparent"></div>
+                                    </div>
+                                    <!-- Card flutuante 1 -->
+                                    <div class="absolute -bottom-6 -left-4 md:-left-8 bg-brand-navy/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl">
+                                        <div class="flex items-center gap-3">
+                                            <div class="w-12 h-12 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-xl flex items-center justify-center">
+                                                <i class="fas fa-star text-brand-dark text-lg"></i>
+                                            </div>
+                                            <div>
+                                                <p class="font-display font-bold text-white">Destaque SEED</p>
+                                                <p class="text-white/40 text-xs">Escola Referência 2024</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!-- Card flutuante 2 -->
+                                    <div class="absolute -top-4 -right-4 md:-right-8 bg-gradient-to-br from-brand-orange to-brand-coral rounded-2xl p-4 shadow-2xl shadow-brand-orange/20">
+                                        <p class="font-display font-bold text-white text-3xl">30+</p>
+                                        <p class="text-white/80 text-xs font-medium">Anos de Tradição</p>
+                                    </div>
+                                    <!-- Decoração -->
+                                    <div class="absolute -bottom-8 -right-8 w-32 h-32 border-2 border-brand-teal/20 rounded-3xl -z-10"></div>
+                                    <div class="absolute -top-8 -left-8 w-24 h-24 border-2 border-brand-orange/20 rounded-3xl -z-10"></div>
+                                </div>
+                
+                                <div class="order-1 lg:order-2">
+                                    <div class="reveal-text">
+                                        <span class="inline-flex items-center gap-2 text-brand-teal font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                                            <span class="w-8 h-[2px] bg-brand-teal"></span> Sobre Nós
+                                        </span>
+                                        <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-[1.05] mb-8">
+                                            Tradição que <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-cyan">transforma</span> vidas
+                                        </h2>
+                                    </div>
+                                    <div class="reveal-text space-y-5 text-white/50 leading-relaxed text-[15px]">
+                                        <p>A <strong class="text-white/80">Escola Estadual Ieda Baggio Mayer</strong> é uma instituição pública de ensino localizada em Cascavel, no oeste do Paraná. Fundada com o propósito de oferecer educação de qualidade, tornou-se ao longo das décadas uma das escolas mais respeitadas da região.</p>
+                                        <p>Nossa proposta pedagógica vai além do conteúdo curricular: investimos na formação integral dos estudantes, promovendo projetos de inclusão, cultura, esporte e tecnologia que preparam os jovens para os desafios do século XXI.</p>
+                                        <p>Com uma equipe de educadores altamente qualificada e comprometida, a escola mantém índices de aprovação e desempenho acima da média estadual, sendo referência em resultados no ENEM e em olimpíadas de conhecimento.</p>
+                                    </div>
+                                    <div class="reveal-text grid grid-cols-2 gap-4 mt-10">
+                                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-teal/30 transition-colors duration-300">
+                                            <i class="fas fa-eye text-brand-teal text-lg mb-3"></i>
+                                            <h4 class="font-display font-bold text-white text-sm mb-1">Visão</h4>
+                                            <p class="text-white/35 text-xs leading-relaxed">Ser referência nacional em educação pública transformadora.</p>
+                                        </div>
+                                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-orange/30 transition-colors duration-300">
+                                            <i class="fas fa-bullseye text-brand-orange text-lg mb-3"></i>
+                                            <h4 class="font-display font-bold text-white text-sm mb-1">Missão</h4>
+                                            <p class="text-white/35 text-xs leading-relaxed">Educar para a vida com qualidade, inclusão e inovação.</p>
+                                        </div>
+                                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-purple/30 transition-colors duration-300">
+                                            <i class="fas fa-heart text-brand-purple text-lg mb-3"></i>
+                                            <h4 class="font-display font-bold text-white text-sm mb-1">Valores</h4>
+                                            <p class="text-white/35 text-xs leading-relaxed">Ética, respeito, responsabilidade e compromisso social.</p>
+                                        </div>
+                                        <div class="p-5 bg-white/[0.03] border border-white/[0.06] rounded-2xl hover:border-brand-cyan/30 transition-colors duration-300">
+                                            <i class="fas fa-handshake text-brand-cyan text-lg mb-3"></i>
+                                            <h4 class="font-display font-bold text-white text-sm mb-1">Comunidade</h4>
+                                            <p class="text-white/35 text-xs leading-relaxed">Parceria forte entre escola, família e sociedade.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== ESTRUTURA ========== -->
+                    <section id="estrutura" class="py-28 md:py-36 px-4 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/50 via-brand-dark to-brand-dark"></div>
+                        <div class="absolute top-1/2 left-0 w-[600px] h-[600px] bg-brand-purple/5 rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2"></div>
+                        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-brand-teal/5 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3"></div>
+                
+                        <div class="relative max-w-7xl mx-auto">
+                            <div class="text-center mb-20 reveal-text">
+                                <span class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                                    <span class="w-8 h-[2px] bg-brand-orange"></span> Infraestrutura <span class="w-8 h-[2px] bg-brand-orange"></span>
+                                </span>
+                                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                                    Espaços que <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-coral">inspiram</span>
+                                </h2>
+                                <p class="text-white/40 mt-5 max-w-2xl mx-auto text-[15px]">Infraestrutura moderna e completa para proporcionar a melhor experiência de aprendizagem.</p>
+                            </div>
+                
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-teal/30 transition-all duration-500 cursor-pointer">
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-teal/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-teal/20">
+                                            <i class="fas fa-flask text-brand-dark text-xl"></i>
+                                        </div>
+                                        <h3 class="text-white text-xl font-display font-bold mb-3">Laboratórios</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed">Laboratórios de Ciências e Informática totalmente equipados para práticas pedagógicas inovadoras.</p>
+                                    </div>
+                                </div>
+                
+                                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-orange/30 transition-all duration-500 cursor-pointer">
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-orange/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-brand-orange to-brand-coral rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-orange/20">
+                                            <i class="fas fa-book-open text-white text-xl"></i>
+                                        </div>
+                                        <h3 class="text-white text-xl font-display font-bold mb-3">Biblioteca</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed">Acervo com milhares de títulos, espaço de leitura acolhedor e área de estudos colaborativos.</p>
+                                    </div>
+                                </div>
+                
+                                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-purple/30 transition-all duration-500 cursor-pointer">
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-purple/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-brand-purple to-brand-pink rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-purple/20">
+                                            <i class="fas fa-futbol text-white text-xl"></i>
+                                        </div>
+                                        <h3 class="text-white text-xl font-display font-bold mb-3">Quadras Esportivas</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed">Quadras poliesportivas cobertas e descobertas para Educação Física e competições.</p>
+                                    </div>
+                                </div>
+                
+                                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-cyan/30 transition-all duration-500 cursor-pointer">
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-cyan/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-brand-cyan to-blue-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-cyan/20">
+                                            <i class="fas fa-theater-masks text-white text-xl"></i>
+                                        </div>
+                                        <h3 class="text-white text-xl font-display font-bold mb-3">Auditório</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed">Espaço multifuncional para apresentações, palestras e eventos culturais com capacidade para 300 pessoas.</p>
+                                    </div>
+                                </div>
+                
+                                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-gold/30 transition-all duration-500 cursor-pointer">
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-gold/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-brand-gold to-yellow-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-gold/20">
+                                            <i class="fas fa-utensils text-brand-dark text-xl"></i>
+                                        </div>
+                                        <h3 class="text-white text-xl font-display font-bold mb-3">Refeitório</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed">Refeitório amplo com merenda escolar nutricionalmente balanceada, supervisionada por nutricionista.</p>
+                                    </div>
+                                </div>
+                
+                                <div class="structure-card group relative bg-white/[0.03] backdrop-blur-sm border border-white/[0.06] rounded-3xl p-8 hover:bg-white/[0.06] hover:border-brand-pink/30 transition-all duration-500 cursor-pointer">
+                                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-pink/5 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                                    <div class="relative">
+                                        <div class="w-16 h-16 bg-gradient-to-br from-brand-pink to-rose-400 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-lg shadow-brand-pink/20">
+                                            <i class="fas fa-wifi text-white text-xl"></i>
+                                        </div>
+                                        <h3 class="text-white text-xl font-display font-bold mb-3">Tecnologia</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed">Wi-Fi em todos os ambientes, projetores multimídia e lousas digitais interativas nas salas.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== ENSINO ========== -->
+                    <section id="ensino" class="py-28 md:py-36 px-4 relative">
+                        <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-orange/5 rounded-full blur-[120px] translate-y-1/2 -translate-x-1/2"></div>
+                        <div class="max-w-7xl mx-auto">
+                            <div class="text-center mb-20 reveal-text">
+                                <span class="inline-flex items-center gap-2 text-brand-teal font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                                    <span class="w-8 h-[2px] bg-brand-teal"></span> Modalidades <span class="w-8 h-[2px] bg-brand-teal"></span>
+                                </span>
+                                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                                    Níveis de <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-cyan">Ensino</span>
+                                </h2>
+                            </div>
+                
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <!-- Fundamental -->
+                                <div class="ensino-card reveal-text group relative bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-teal/30 transition-all duration-500">
+                                    <div class="h-1.5 bg-gradient-to-r from-brand-teal to-brand-cyan"></div>
+                                    <div class="p-8 md:p-10">
+                                        <div class="w-20 h-20 bg-brand-teal/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand-teal group-hover:scale-110 transition-all duration-300">
+                                            <i class="fas fa-child text-brand-teal text-3xl group-hover:text-brand-dark transition-colors duration-300"></i>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-white mb-4">Ensino Fundamental</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed mb-8">Do 6º ao 9º ano com foco no desenvolvimento cognitivo, social e emocional dos adolescentes.</p>
+                                        <ul class="space-y-4">
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> 6º ao 9º Ano</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Turnos Manhã e Tarde</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Projeto de Leitura</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Aulas de Reforço</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-teal text-xs"></i> Olimpíadas de Conhecimento</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                
+                                <!-- Médio -->
+                                <div class="ensino-card reveal-text group relative bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-orange/30 transition-all duration-500 md:-translate-y-6 shadow-2xl shadow-brand-orange/5">
+                                    <div class="h-1.5 bg-gradient-to-r from-brand-orange to-brand-coral"></div>
+                                    <div class="absolute top-6 right-6 bg-gradient-to-r from-brand-orange to-brand-coral text-white text-[10px] font-bold px-4 py-1.5 rounded-full tracking-wider uppercase">Mais Procurado</div>
+                                    <div class="p-8 md:p-10">
+                                        <div class="w-20 h-20 bg-brand-orange/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand-orange group-hover:scale-110 transition-all duration-300">
+                                            <i class="fas fa-user-graduate text-brand-orange text-3xl group-hover:text-white transition-colors duration-300"></i>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-white mb-4">Ensino Médio</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed mb-8">1ª a 3ª série com preparação completa para ENEM, vestibulares e o mercado de trabalho.</p>
+                                        <ul class="space-y-4">
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> 1ª a 3ª Série</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Preparação ENEM</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Turnos Manhã e Noite</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Itinerários Formativos</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-orange text-xs"></i> Simulados Periódicos</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                
+                                <!-- EJA -->
+                                <div class="ensino-card reveal-text group relative bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-purple/30 transition-all duration-500">
+                                    <div class="h-1.5 bg-gradient-to-r from-brand-purple to-brand-pink"></div>
+                                    <div class="p-8 md:p-10">
+                                        <div class="w-20 h-20 bg-brand-purple/10 rounded-2xl flex items-center justify-center mb-8 group-hover:bg-brand-purple group-hover:scale-110 transition-all duration-300">
+                                            <i class="fas fa-users text-brand-purple text-3xl group-hover:text-white transition-colors duration-300"></i>
+                                        </div>
+                                        <h3 class="font-display text-2xl font-bold text-white mb-4">EJA</h3>
+                                        <p class="text-white/40 text-sm leading-relaxed mb-8">Educação de Jovens e Adultos para quem busca retomar os estudos em um ambiente acolhedor.</p>
+                                        <ul class="space-y-4">
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Fases I e II</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Turno Noturno</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Material Didático Incluso</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Acolhimento Personalizado</li>
+                                            <li class="flex items-center gap-3 text-sm text-white/50"><i class="fas fa-check-circle text-brand-purple text-xs"></i> Certificação Reconhecida</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== MARQUEE ========== -->
+                    <section class="py-6 border-y border-white/[0.06] overflow-hidden">
+                        <div class="marquee-track flex items-center gap-12 whitespace-nowrap">
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Educação</span>
+                            <span class="text-brand-teal/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Inovação</span>
+                            <span class="text-brand-orange/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Cultura</span>
+                            <span class="text-brand-purple/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Esporte</span>
+                            <span class="text-brand-cyan/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Tecnologia</span>
+                            <span class="text-brand-pink/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Comunidade</span>
+                            <span class="text-brand-gold/30 text-4xl">&#9670;</span>
+                            <!-- Duplicado para loop -->
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Educação</span>
+                            <span class="text-brand-teal/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Inovação</span>
+                            <span class="text-brand-orange/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Cultura</span>
+                            <span class="text-brand-purple/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Esporte</span>
+                            <span class="text-brand-cyan/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Tecnologia</span>
+                            <span class="text-brand-pink/30 text-4xl">&#9670;</span>
+                            <span class="text-white/10 text-6xl md:text-8xl font-display font-bold">Comunidade</span>
+                            <span class="text-brand-gold/30 text-4xl">&#9670;</span>
+                        </div>
+                    </section>
+                
+                    <!-- ========== NOTÍCIAS ========== -->
+                    <section id="noticias" class="py-28 md:py-36 px-4 relative">
+                        <div class="absolute top-0 left-1/2 w-[800px] h-[400px] bg-brand-teal/3 rounded-full blur-[150px] -translate-x-1/2 -translate-y-1/2"></div>
+                        <div class="max-w-7xl mx-auto relative">
+                            <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-16 gap-6">
+                                <div class="reveal-text">
+                                    <span class="inline-flex items-center gap-2 text-brand-orange font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                                        <span class="w-8 h-[2px] bg-brand-orange"></span> Fique por Dentro
+                                    </span>
+                                    <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                                        Últimas <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-orange to-brand-coral">Notícias</span>
+                                    </h2>
+                                </div>
+                                <a href="#" class="reveal-text inline-flex items-center gap-2 text-brand-teal font-semibold hover:text-white transition-colors group text-sm cursor-pointer">
+                                    Ver todas <i class="fas fa-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                                </a>
+                            </div>
+                
+                            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                <article class="news-card reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-teal/30 transition-all duration-500 cursor-pointer">
+                                    <div class="relative overflow-hidden h-56">
+                                        <img src="https://picsum.photos/seed/science-fair-2024/600/400.jpg" alt="Feira de Ciências" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
+                                        <div class="absolute top-4 left-4 bg-brand-teal text-brand-dark text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider uppercase">Evento</div>
+                                    </div>
+                                    <div class="p-7">
+                                        <div class="flex items-center gap-4 text-xs text-white/30 mb-4">
+                                            <span><i class="far fa-calendar mr-1.5"></i>15 Nov 2024</span>
+                                            <span><i class="far fa-clock mr-1.5"></i>3 min</span>
+                                        </div>
+                                        <h3 class="text-lg font-display font-bold text-white mb-3 group-hover:text-brand-teal transition-colors leading-tight">Feira de Ciências 2024 supera expectativas com mais de 50 projetos</h3>
+                                        <p class="text-white/35 text-sm leading-relaxed">Alunos apresentaram projetos inovadores nas áreas de ciências exatas, biológicas e humanas para a comunidade.</p>
+                                    </div>
+                                </article>
+                
+                                <article class="news-card reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-orange/30 transition-all duration-500 cursor-pointer">
+                                    <div class="relative overflow-hidden h-56">
+                                        <img src="https://picsum.photos/seed/school-sports-win/600/400.jpg" alt="Olimpíada Escolar" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
+                                        <div class="absolute top-4 left-4 bg-brand-orange text-white text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider uppercase">Esportes</div>
+                                    </div>
+                                    <div class="p-7">
+                                        <div class="flex items-center gap-4 text-xs text-white/30 mb-4">
+                                            <span><i class="far fa-calendar mr-1.5"></i>08 Nov 2024</span>
+                                            <span><i class="far fa-clock mr-1.5"></i>2 min</span>
+                                        </div>
+                                        <h3 class="text-lg font-display font-bold text-white mb-3 group-hover:text-brand-orange transition-colors leading-tight">Alunos conquistam medalhas na Olimpíada Escolar de Cascavel</h3>
+                                        <p class="text-white/35 text-sm leading-relaxed">Ouro no futsal e prata no vôlei na competição que reuniu 20 escolas da região.</p>
+                                    </div>
+                                </article>
+                
+                                <article class="news-card reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl overflow-hidden hover:border-brand-purple/30 transition-all duration-500 cursor-pointer">
+                                    <div class="relative overflow-hidden h-56">
+                                        <img src="https://picsum.photos/seed/enem-exam-prep/600/400.jpg" alt="Simulado ENEM" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/60 to-transparent"></div>
+                                        <div class="absolute top-4 left-4 bg-brand-purple text-white text-[10px] font-bold px-3 py-1.5 rounded-full tracking-wider uppercase">Acadêmico</div>
+                                    </div>
+                                    <div class="p-7">
+                                        <div class="flex items-center gap-4 text-xs text-white/30 mb-4">
+                                            <span><i class="far fa-calendar mr-1.5"></i>01 Nov 2024</span>
+                                            <span><i class="far fa-clock mr-1.5"></i>4 min</span>
+                                        </div>
+                                        <h3 class="text-lg font-display font-bold text-white mb-3 group-hover:text-brand-purple transition-colors leading-tight">Simulado ENEM prepara turma do 3º ano para o exame nacional</h3>
+                                        <p class="text-white/35 text-sm leading-relaxed">Simulado completo com correção individualizada e plano de estudos personalizado para cada aluno.</p>
+                                    </div>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== GALERIA ========== -->
+                    <section id="galeria" class="py-28 md:py-36 px-4 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/30 via-brand-dark to-brand-dark"></div>
+                        <div class="relative max-w-7xl mx-auto">
+                            <div class="text-center mb-20 reveal-text">
+                                <span class="inline-flex items-center gap-2 text-brand-purple font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                                    <span class="w-8 h-[2px] bg-brand-purple"></span> Momentos <span class="w-8 h-[2px] bg-brand-purple"></span>
+                                </span>
+                                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                                    Nossa <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-brand-pink">Galeria</span>
+                                </h2>
+                            </div>
+                
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[200px] md:auto-rows-[220px]">
+                                <div class="gallery-item row-span-2 rounded-2xl overflow-hidden group cursor-pointer relative">
+                                    <img src="https://picsum.photos/seed/school-building-front/500/800.jpg" alt="Fachada" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                                    <img src="https://picsum.photos/seed/school-library-books/500/400.jpg" alt="Biblioteca" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                                    <img src="https://picsum.photos/seed/basketball-court-school/500/400.jpg" alt="Quadra" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item row-span-2 rounded-2xl overflow-hidden group cursor-pointer relative">
+                                    <img src="https://picsum.photos/seed/green-school-garden/500/800.jpg" alt="Área verde" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                                    <img src="https://picsum.photos/seed/art-class-painting/500/400.jpg" alt="Aula de arte" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                                    </div>
+                                </div>
+                                <div class="gallery-item rounded-2xl overflow-hidden group cursor-pointer relative">
+                                    <img src="https://picsum.photos/seed/computer-lab-students/500/400.jpg" alt="Lab informática" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                                    <div class="absolute inset-0 bg-brand-dark/0 group-hover:bg-brand-dark/40 transition-colors duration-300 flex items-center justify-center">
+                                        <i class="fas fa-expand text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 text-xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== DEPOIMENTOS ========== -->
+                    <section id="depoimentos" class="py-28 md:py-36 px-4 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_30%_50%,rgba(255,107,53,0.06),transparent_60%)]"></div>
+                        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_50%,rgba(6,214,160,0.06),transparent_60%)]"></div>
+                        <div class="max-w-7xl mx-auto relative">
+                            <div class="text-center mb-20 reveal-text">
+                                <span class="inline-flex items-center gap-2 text-brand-gold font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                                    <span class="w-8 h-[2px] bg-brand-gold"></span> Depoimentos <span class="w-8 h-[2px] bg-brand-gold"></span>
+                                </span>
+                                <h2 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
+                                    O que dizem sobre <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-yellow-400">nós</span>
+                                </h2>
+                            </div>
+                
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div class="reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 hover:border-brand-teal/30 transition-all duration-500 relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 text-[120px] font-display font-bold text-white/[0.02] leading-none -mt-4 -mr-4">"</div>
+                                    <div class="flex gap-1 mb-5">
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                    </div>
+                                    <p class="text-white/50 text-sm leading-relaxed mb-8">"Estudei na Ieda Baggio Mayer do 6º ano ao Ensino Médio. A escola mudou minha trajetória. Os professores acreditaram em mim e me ajudaram a conquistar uma vaga na Universidade Federal do Paraná. Sou eternamente grata!"</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-full flex items-center justify-center text-brand-dark font-bold text-sm">MA</div>
+                                        <div>
+                                            <p class="text-white font-display font-bold text-sm">Maria Aparecida</p>
+                                            <p class="text-white/30 text-xs">Ex-aluna — Engenharia Civil UFPR</p>
+                                        </div>
+                                    </div>
+                                </div>
+                
+                                <div class="reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 hover:border-brand-orange/30 transition-all duration-500 relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 text-[120px] font-display font-bold text-white/[0.02] leading-none -mt-4 -mr-4">"</div>
+                                    <div class="flex gap-1 mb-5">
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                    </div>
+                                    <p class="text-white/50 text-sm leading-relaxed mb-8">"Como mãe, me sinto segura. A diretoria é sempre acessível, as professoras são dedicadas e meu filho sempre chega em casa animado. A escola é como uma segunda família para ele. Recomendo de olhos fechados!"</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-brand-orange to-brand-coral rounded-full flex items-center justify-center text-white font-bold text-sm">RS</div>
+                                        <div>
+                                            <p class="text-white font-display font-bold text-sm">Rosane Souza</p>
+                                            <p class="text-white/30 text-xs">Mãe de aluno — 7º ano</p>
+                                        </div>
+                                    </div>
+                                </div>
+                
+                                <div class="reveal-text group bg-white/[0.03] border border-white/[0.06] rounded-3xl p-8 hover:border-brand-purple/30 transition-all duration-500 relative overflow-hidden">
+                                    <div class="absolute top-0 right-0 text-[120px] font-display font-bold text-white/[0.02] leading-none -mt-4 -mr-4">"</div>
+                                    <div class="flex gap-1 mb-5">
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star text-brand-gold text-sm"></i>
+                                        <i class="fas fa-star-half-alt text-brand-gold text-sm"></i>
+                                    </div>
+                                    <p class="text-white/50 text-sm leading-relaxed mb-8">"Trabalho aqui há 12 anos e posso afirmar: é um lugar especial. A equipe é unida, os alunos receptivos e sempre buscamos inovar. Ver meus alunos crescendo e se realizando é a maior recompensa."</p>
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-12 h-12 bg-gradient-to-br from-brand-purple to-brand-pink rounded-full flex items-center justify-center text-white font-bold text-sm">LO</div>
+                                        <div>
+                                            <p class="text-white font-display font-bold text-sm">Prof. Lucas Oliveira</p>
+                                            <p class="text-white/30 text-xs">Professor de Matemática — 15 anos</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== CONTATO ========== -->
+                    <section id="contato" class="py-28 md:py-36 px-4 relative">
+                        <div class="absolute inset-0 bg-gradient-to-b from-brand-navy/40 via-brand-dark to-brand-dark"></div>
+                        <div class="absolute bottom-0 right-0 w-[600px] h-[600px] bg-brand-teal/5 rounded-full blur-[150px] translate-x-1/3 translate-y-1/3"></div>
+                        <div class="relative max-w-7xl mx-auto">
+                            <div class="grid lg:grid-cols-5 gap-12 lg:gap-16">
+                                <!-- Info -->
+                                <div class="lg:col-span-2 reveal-text">
+                                    <span class="inline-flex items-center gap-2 text-brand-teal font-semibold text-sm tracking-[0.15em] uppercase mb-5">
+                                        <span class="w-8 h-[2px] bg-brand-teal"></span> Contato
+                                    </span>
+                                    <h2 class="font-display text-4xl md:text-5xl font-bold text-white leading-tight mb-6">
+                                        Vamos <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-teal to-brand-cyan">conversar</span>
+                                    </h2>
+                                    <p class="text-white/40 leading-relaxed mb-10 text-[15px]">Dúvidas sobre matrículas, horários ou projetos? Estamos sempre prontos para ajudar você e sua família.</p>
+                
+                                    <div class="space-y-7">
+                                        <div class="flex items-start gap-4 group">
+                                            <div class="w-14 h-14 bg-brand-teal/10 border border-brand-teal/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-teal/20 transition-colors">
+                                                <i class="fas fa-map-marker-alt text-brand-teal"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-display font-bold text-white text-sm mb-1">Endereço</h4>
+                                                <p class="text-white/35 text-sm leading-relaxed">Rua das Flores, s/n<br>Jardim Paulista — Cascavel PR<br>CEP: 85812-000</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-4 group">
+                                            <div class="w-14 h-14 bg-brand-orange/10 border border-brand-orange/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-orange/20 transition-colors">
+                                                <i class="fas fa-phone-alt text-brand-orange"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-display font-bold text-white text-sm mb-1">Telefone</h4>
+                                                <p class="text-white/35 text-sm">(45) 3333-0000<br>(45) 99999-0000 (WhatsApp)</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-4 group">
+                                            <div class="w-14 h-14 bg-brand-purple/10 border border-brand-purple/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-purple/20 transition-colors">
+                                                <i class="fas fa-envelope text-brand-purple"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-display font-bold text-white text-sm mb-1">E-mail</h4>
+                                                <p class="text-white/35 text-sm">contato@iedabaggiomayer.pr.gov.br</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start gap-4 group">
+                                            <div class="w-14 h-14 bg-brand-cyan/10 border border-brand-cyan/20 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-brand-cyan/20 transition-colors">
+                                                <i class="fas fa-clock text-brand-cyan"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="font-display font-bold text-white text-sm mb-1">Horário</h4>
+                                                <p class="text-white/35 text-sm">Seg a Sex: 7h30 — 17h30<br>Sáb: 8h — 12h (matrículas)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                
+                                <!-- Form -->
+                                <div class="lg:col-span-3 reveal-text">
+                                    <form id="contactForm" class="bg-white/[0.03] backdrop-blur-xl border border-white/[0.06] rounded-3xl p-8 md:p-10">
+                                        <h3 class="font-display text-xl font-bold text-white mb-8">Envie sua mensagem</h3>
+                                        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                                            <div>
+                                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Nome Completo *</label>
+                                                <input type="text" required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="Seu nome">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">CPF do Aluno</label>
+                                                <input type="text" class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="000.000.000-00">
+                                            </div>
+                                        </div>
+                                        <div class="grid sm:grid-cols-2 gap-5 mb-5">
+                                            <div>
+                                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">E-mail *</label>
+                                                <input type="email" required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="seu@email.com">
+                                            </div>
+                                            <div>
+                                                <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Telefone *</label>
+                                                <input type="tel" required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all" placeholder="(45) 99999-0000">
+                                            </div>
+                                        </div>
+                                        <div class="mb-5">
+                                            <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Assunto *</label>
+                                            <select required class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white/40 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all appearance-none cursor-pointer">
+                                                <option value="">Selecione um assunto</option>
+                                                <option>Matrículas</option>
+                                                <option>Documentação</option>
+                                                <option>Horários de Aula</option>
+                                                <option>Transferência</option>
+                                                <option>Eventos</option>
+                                                <option>Outro</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-8">
+                                            <label class="block text-xs font-medium text-white/50 mb-2 uppercase tracking-wider">Mensagem *</label>
+                                            <textarea required rows="4" class="form-input w-full px-4 py-3.5 bg-white/[0.04] border border-white/[0.08] rounded-xl text-sm text-white placeholder-white/20 focus:outline-none focus:ring-2 focus:ring-brand-teal/50 focus:border-brand-teal/50 transition-all resize-none" placeholder="Escreva sua mensagem aqui..."></textarea>
+                                        </div>
+                                        <button type="submit" class="w-full bg-gradient-to-r from-brand-teal to-brand-cyan text-brand-dark font-bold py-4 rounded-xl transition-all duration-300 hover:shadow-xl hover:shadow-brand-teal/20 hover:scale-[1.02] flex items-center justify-center gap-2 text-sm tracking-wide uppercase cursor-pointer">
+                                            <i class="fas fa-paper-plane text-xs"></i> Enviar Mensagem
+                                        </button>
+                                        <div id="formSuccess" class="hidden mt-5 bg-brand-teal/10 border border-brand-teal/30 text-brand-teal text-sm rounded-xl p-4 text-center font-medium">
+                                            <i class="fas fa-check-circle mr-1.5"></i> Mensagem enviada com sucesso! Retornaremos em breve.
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== MAPA ========== -->
+                    <section class="relative h-[400px] bg-white/5">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3603.5!2d-53.45!3d-24.96!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDU3JzM2LjAiUyA1M8KwMjcnMDAuMCJX!5e0!3m2!1spt-BR!2sbr!4v1" width="100%" height="100%" style="border:0; filter: invert(90%) hue-rotate(180deg) brightness(0.8) contrast(1.2);" allowfullscreen="" loading="lazy" class="transition-all duration-700"></iframe>
+                        <div class="absolute top-6 left-6 bg-brand-dark/90 backdrop-blur-xl border border-white/10 rounded-2xl p-5 shadow-2xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-gradient-to-br from-brand-teal to-brand-cyan rounded-lg flex items-center justify-center">
+                                    <i class="fas fa-map-marker-alt text-brand-dark text-sm"></i>
+                                </div>
+                                <div>
+                                    <p class="font-display font-bold text-white text-sm">E.E. Ieda Baggio Mayer</p>
+                                    <p class="text-white/40 text-xs">Cascavel — Paraná</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                
+                    <!-- ========== FOOTER ========== -->
+                    <footer class="bg-brand-dark border-t border-white/[0.06] pt-20 pb-8 px-4">
+                        <div class="max-w-7xl mx-auto">
+                            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                                <div>
+                                    <div class="flex items-center gap-3 mb-6">
+                                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-teal to-brand-cyan flex items-center justify-center">
+                                            <i class="fas fa-graduation-cap text-brand-dark text-lg"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-white font-display font-bold text-sm leading-tight">Ieda Baggio</p>
+                                            <p class="text-brand-teal text-[10px] tracking-[0.2em] uppercase font-medium">Mayer</p>
+                                        </div>
+                                    </div>
+                                    <p class="text-white/30 text-sm leading-relaxed mb-6">Escola pública estadual de Cascavel, PR. Educando com excelência e compromisso há mais de 30 anos.</p>
+                                    <div class="flex gap-3">
+                                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-brand-teal border border-white/[0.06] hover:border-brand-teal rounded-xl flex items-center justify-center text-white/40 hover:text-brand-dark transition-all duration-300 cursor-pointer"><i class="fab fa-facebook-f text-sm"></i></a>
+                                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 border border-white/[0.06] hover:border-transparent rounded-xl flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 cursor-pointer"><i class="fab fa-instagram text-sm"></i></a>
+                                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-red-600 border border-white/[0.06] hover:border-red-600 rounded-xl flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 cursor-pointer"><i class="fab fa-youtube text-sm"></i></a>
+                                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-green-600 border border-white/[0.06] hover:border-green-600 rounded-xl flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 cursor-pointer"><i class="fab fa-whatsapp text-sm"></i></a>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-6">Links Rápidos</h4>
+                                    <ul class="space-y-3">
+                                        <li><a href="#inicio" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Início</a></li>
+                                        <li><a href="#sobre" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Sobre a Escola</a></li>
+                                        <li><a href="#estrutura" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Estrutura</a></li>
+                                        <li><a href="#ensino" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Modalidades de Ensino</a></li>
+                                        <li><a href="#noticias" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Notícias</a></li>
+                                        <li><a href="#contato" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Contato</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-6">Ensino</h4>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Ensino Fundamental</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Ensino Médio</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">EJA</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Itinerários Formativos</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Projetos Pedagógicos</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Calendário Escolar</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-6">Acesso Rápido</h4>
+                                    <ul class="space-y-3">
+                                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Portal do Aluno</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Portal do Professor</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Diário de Classe</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">SEED/PR</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">INEP</a></li>
+                                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Transparência</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="border-t border-white/[0.06] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                                <p class="text-white/20 text-xs text-center md:text-left">&copy; 2025 Escola Estadual Ieda Baggio Mayer. Todos os direitos reservados. — Cascavel, Paraná</p>
+                                <div class="flex items-center gap-6">
+                                    <a href="#" class="text-white/20 hover:text-white/50 text-xs transition-colors cursor-pointer">Política de Privacidade</a>
+                                    <a href="#" class="text-white/20 hover:text-white/50 text-xs transition-colors cursor-pointer">Termos de Uso</a>
+                                </div>
+                            </div>
+                        </div>
+                    </footer>
+                
+                    <!-- ========== BOTÃO WHATSAPP FLUTUANTE ========== -->
+                    <a href="https://wa.me/5545999990000" target="_blank" id="whatsappBtn" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/30 hover:scale-110 transition-all duration-300 cursor-pointer">
+                        <i class="fab fa-whatsapp text-white text-2xl"></i>
+                    </a>
+                
+                    <!-- ========== BOTÃO VOLTAR AO TOPO ========== -->
+                    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-white/[0.06] hover:bg-brand-teal border border-white/10 hover:border-brand-teal rounded-full flex items-center justify-center text-white/40 hover:text-brand-dark transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer backdrop-blur-sm">
+                        <i class="fas fa-arrow-up text-sm"></i>
+                    </button>
+                
+                    <script src="script.js"></script>
+                </body>
+                </html>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-brand-dark border-t border-white/[0.06] pt-20 pb-8 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-teal to-brand-cyan flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-brand-dark text-lg"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-display font-bold text-sm leading-tight">Ieda Baggio</p>
+                            <p class="text-brand-teal text-[10px] tracking-[0.2em] uppercase font-medium">Mayer</p>
+                        </div>
+                    </div>
+                    <p class="text-white/30 text-sm leading-relaxed mb-6">Escola pública estadual de Cascavel, PR. Educando com excelência e compromisso há mais de 30 anos.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-brand-teal border border-white/[0.06] hover:border-brand-teal rounded-xl flex items-center justify-center text-white/40 hover:text-brand-dark transition-all duration-300 cursor-pointer"><i class="fab fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-gradient-to-br hover:from-purple-500 hover:to-pink-500 border border-white/[0.06] hover:border-transparent rounded-xl flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 cursor-pointer"><i class="fab fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-red-600 border border-white/[0.06] hover:border-red-600 rounded-xl flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 cursor-pointer"><i class="fab fa-youtube text-sm"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/[0.04] hover:bg-green-600 border border-white/[0.06] hover:border-green-600 rounded-xl flex items-center justify-center text-white/40 hover:text-white transition-all duration-300 cursor-pointer"><i class="fab fa-whatsapp text-sm"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-6">Links Rápidos</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#inicio" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Início</a></li>
+                        <li><a href="#sobre" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Sobre a Escola</a></li>
+                        <li><a href="#estrutura" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Estrutura</a></li>
+                        <li><a href="#ensino" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Modalidades de Ensino</a></li>
+                        <li><a href="#noticias" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Notícias</a></li>
+                        <li><a href="#contato" class="text-white/30 hover:text-brand-teal text-sm transition-colors cursor-pointer">Contato</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-6">Ensino</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Ensino Fundamental</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Ensino Médio</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">EJA</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Itinerários Formativos</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Projetos Pedagógicos</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-orange text-sm transition-colors cursor-pointer">Calendário Escolar</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-display font-bold text-sm uppercase tracking-wider mb-6">Acesso Rápido</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Portal do Aluno</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Portal do Professor</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Diário de Classe</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">SEED/PR</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">INEP</a></li>
+                        <li><a href="#" class="text-white/30 hover:text-brand-purple text-sm transition-colors cursor-pointer">Transparência</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/[0.06] pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-white/20 text-xs text-center md:text-left">&copy; 2025 Escola Estadual Ieda Baggio Mayer. Todos os direitos reservados. — Cascavel, Paraná</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-white/20 hover:text-white/50 text-xs transition-colors cursor-pointer">Política de Privacidade</a>
+                    <a href="#" class="text-white/20 hover:text-white/50 text-xs transition-colors cursor-pointer">Termos de Uso</a>
+                </div>/* ===========================
+                INICIALIZAÇÃO
+                =========================== */
+             document.addEventListener('DOMContentLoaded', () => {
+                 gsap.registerPlugin(ScrollTrigger);
+             
+                 // Inicializar todos os módulos
+                 initPreloader();
+                 initLenis();
+                 initNavbar();
+                 initMobileMenu();
+                 initHeroAnimations();
+                 initScrollAnimations();
+                 initStatCounters();
+                 initCustomCursor();
+                 initContactForm();
+                 initBackToTop();
+                 initCanvasParticles();
+                 initGalleryHover();
+             });
+             
+             /* ===========================
+                PRELOADER
+                =========================== */
+             function initPreloader() {
+                 const preloader = document.getElementById('preloader');
+             
+                 gsap.to(preloader, {
+                     yPercent: -100,
+                     duration: 1,
+                     ease: 'power4.inOut',
+                     delay: 2.2,
+                     onComplete: () => {
+                         preloader.style.display = 'none';
+                         // Disparar animações do hero após preloader
+                         triggerHeroAnimations();
+                     }
+                 });
+             }
+             
+             /* ===========================
+                LENIS SMOOTH SCROLL
+                =========================== */
+             function initLenis() {
+                 const lenis = new Lenis({
+                     duration: 1.2,
+                     easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                     smooth: true,
+                 });
+             
+                 function raf(time) {
+                     lenis.raf(time);
+                     requestAnimationFrame(raf);
+                 }
+                 requestAnimationFrame(raf);
+             
+                 // Sincronizar Lenis com ScrollTrigger do GSAP
+                 lenis.on('scroll', ScrollTrigger.update);
+                 gsap.ticker.add((time) => {
+                     lenis.raf(time * 1000);
+                 });
+                 gsap.ticker.lagSmoothing(0);
+             
+                 // Smooth scroll para links internos
+                 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                     anchor.addEventListener('click', (e) => {
+                         e.preventDefault();
+                         const target = document.querySelector(anchor.getAttribute('href'));
+                         if (target) {
+                             lenis.scrollTo(target, { offset: -80 });
+                         }
+                     });
+                 });
+             }
+             
+             /* ===========================
+                NAVBAR
+                =========================== */
+             function initNavbar() {
+                 const navbar = document.getElementById('navbar');
+                 const navLinks = document.querySelectorAll('.nav-link');
+                 const sections = document.querySelectorAll('section[id]');
+             
+                 // Scroll effect
+                 window.addEventListener('scroll', () => {
+                     if (window.scrollY > 100) {
+                         navbar.classList.add('scrolled');
+                     } else {
+                         navbar.classList.remove('scrolled');
+                     }
+                 });
+             
+                 // Active link on scroll
+                 window.addEventListener('scroll', () => {
+                     let current = '';
+                     sections.forEach(section => {
+                         const sectionTop = section.offsetTop - 150;
+                         if (window.scrollY >= sectionTop) {
+                             current = section.getAttribute('id');
+                         }
+                     });
+             
+                     navLinks.forEach(link => {
+                         link.classList.remove('active');
+                         if (link.getAttribute('href') === `#${current}`) {
+                             link.classList.add('active');
+                         }
+                     });
+                 });
+             }
+             
+             /* ===========================
+                MOBILE MENU
+                =========================== */
+             function initMobileMenu() {
+                 const toggle = document.getElementById('menuToggle');
+                 const menu = document.getElementById('mobileMenu');
+                 const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+                 let isOpen = false;
+             
+                 toggle.addEventListener('click', () => {
+                     isOpen = !isOpen;
+                     toggle.classList.toggle('active', isOpen);
+                     menu.classList.toggle('translate-x-full', !isOpen);
+                     menu.classList.toggle('translate-x-0', isOpen);
+                     document.body.style.overflow = isOpen ? 'hidden' : '';
+                 });
+             
+                 mobileLinks.forEach(link => {
+                     link.addEventListener('click', () => {
+                         isOpen = false;
+                         toggle.classList.remove('active');
+                         menu.classList.add('translate-x-full');
+                         menu.classList.remove('translate-x-0');
+                         document.body.style.overflow = '';
+                     });
+                 });
+             }
+             
+             /* ===========================
+                HERO ANIMATIONS
+                =========================== */
+             let heroAnimationsTriggered = false;
+             
+             function initHeroAnimations() {
+                 // Preparar elementos (escondidos inicialmente)
+                 gsap.set('.hero-badge', { opacity: 0, y: 30 });
+                 gsap.set('.hero-title', { opacity: 0, y: 60 });
+                 gsap.set('.hero-subtitle', { opacity: 0, y: 40 });
+                 gsap.set('.hero-buttons', { opacity: 0, y: 30 });
+             }
+             
+             function triggerHeroAnimations() {
+                 if (heroAnimationsTriggered) return;
+                 heroAnimationsTriggered = true;
+             
+                 const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+                 tl.to('.hero-badge', { opacity: 1, y: 0, duration: 0.8 })
+                   .to('.hero-title', { opacity: 1, y: 0, duration: 1 }, '-=0.4')
+                   .to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.8 }, '-=0.5')
+                   .to('.hero-buttons', { opacity: 1, y: 0, duration: 0.8 }, '-=0.4');
+             }
+             
+             /* ===========================
+                SCROLL ANIMATIONS
+                =========================== */
+             function initScrollAnimations() {
+                 // Texto revelado
+                 gsap.utils.toArray('.reveal-text').forEach(el => {
+                     gsap.from(el, {
+                         y: 40,
+                         opacity: 0,
+                         duration: 0.9,
+                         ease: 'power3.out',
+                         scrollTrigger: {
+                             trigger: el,
+                             start: 'top 88%',
+                             toggleActions: 'play none none none',
+                         }
+                     });
+                 });
+             
+                 // Imagens reveladas
+                 gsap.utils.toArray('.reveal-img').forEach(el => {
+                     gsap.from(el, {
+                         scale: 0.92,
+                         opacity: 0,
+                         duration: 1.2,
+                         ease: 'power3.out',
+                         scrollTrigger: {
+                             trigger: el,
+                             start: 'top 85%',
+                             toggleActions: 'play none none none',
+                         }
+                     });
+                 });
+             
+                 // Cards de estrutura
+                 gsap.utils.toArray('.structure-card').forEach((card, i) => {
+                     gsap.from(card, {
+                         y: 50,
+                         opacity: 0,
+                         duration: 0.7,
+                         delay: i * 0.1,
+                         ease: 'power3.out',
+                         scrollTrigger: {
+                             trigger: card,
+                             start: 'top 90%',
+                             toggleActions: 'play none none none',
+                         }
+                     });
+                 });
+             
+                 // Cards de ensino
+                 gsap.utils.toArray('.ensino-card').forEach((card, i) => {
+                     gsap.from(card, {
+                         y: 60,
+                         opacity: 0,
+                         duration: 0.8,
+                         delay: i * 0.15,
+                         ease: 'power3.out',
+                         scrollTrigger: {
+                             trigger: card,
+                             start: 'top 85%',
+                             toggleActions: 'play none none none',
+                         }
+                     });
+                 });
+             
+                 // Cards de notícia
+                 gsap.utils.toArray('.news-card').forEach((card, i) => {
+                     gsap.from(card, {
+                         y: 50,
+                         opacity: 0,
+                         duration: 0.7,
+                         delay: i * 0.12,
+                         ease: 'power3.out',
+                         scrollTrigger: {
+                             trigger: card,
+                             start: 'top 88%',
+                             toggleActions: 'play none none none',
+                         }
+                     });
+                 });
+             
+                 // Items da galeria
+                 gsap.utils.toArray('.gallery-item').forEach((item, i) => {
+                     gsap.from(item, {
+                         scale: 0.85,
+                         opacity: 0,
+                         duration: 0.8,
+                         delay: i * 0.08,
+                         ease: 'power3.out',
+                         scrollTrigger: {
+                             trigger: item,
+                             start: 'top 90%',
+                             toggleActions: 'play none none none',
+                         }
+                     });
+                 });
+             
+                 // Stats container
+                 gsap.from('.stats-container', {
+                     y: 40,
+                     opacity: 0,
+                     duration: 1,
+                     ease: 'power3.out',
+                     scrollTrigger: {
+                         trigger: '.stats-container',
+                         start: 'top 90%',
+                         toggleActions: 'play none none none',
+                     }
+                 });
+             }
+             
+             /* ===========================
+                STAT COUNTERS
+                =========================== */
+             function initStatCounters() {
+                 const counters = document.querySelectorAll('.stat-number');
+             
+                 counters.forEach(counter => {
+                     const target = parseInt(counter.getAttribute('data-target'));
+             
+                     ScrollTrigger.create({
+                         trigger: counter,
+                         start: 'top 90%',
+                         onEnter: () => {
+                             gsap.to(counter, {
+                                 innerText: target,
+                                 duration: 2,
+                                 ease: 'power2.out',
+                                 snap: { innerText: 1 },
+                                 onUpdate: function() {
+                                     counter.textContent = Math.round(parseFloat(counter.textContent));
+                                 }
+                             });
+                         },
+                         once: true
+                     });
+                 });
+             }
+             
+             /* ===========================
+                CURSOR PERSONALIZADO
+                =========================== */
+             function initCustomCursor() {
+                 const dot = document.getElementById('cursor');
+                 const outline = document.getElementById('cursorOutline');
+             
+                 if (!dot || !outline) return;
+             
+                 let mouseX = 0, mouseY = 0;
+                 let outlineX = 0, outlineY = 0;
+             
+                 document.addEventListener('mousemove', (e) => {
+                     mouseX = e.clientX;
+                     mouseY = e.clientY;
+                     gsap.set(dot, { x: mouseX, y: mouseY });
+                 });
+             
+                 // Suavizar movimento do outline
+                 function animateOutline() {
+                     outlineX += (mouseX - outlineX) * 0.12;
+                     outlineY += (mouseY - outlineY) * 0.12;
+                     gsap.set(outline, { x: outlineX, y: outlineY });
+                     requestAnimationFrame(animateOutline);
+                 }
+                 animateOutline();
+             
+                 // Efeito hover em elementos interativos
+                 const hoverElements = document.querySelectorAll('a, button, .structure-card, .news-card, .gallery-item, .ensino-card, input, textarea, select');
+                 hoverElements.forEach(el => {
+                     el.addEventListener('mouseenter', () => {
+                         dot.classList.add('hover');
+                         outline.classList.add('hover');
+                     });
+                     el.addEventListener('mouseleave', () => {
+                         dot.classList.remove('hover');
+                         outline.classList.remove('hover');
+                     });
+                 });
+             }
+             
+             /* ===========================
+                FORMULÁRIO DE CONTATO
+                =========================== */
+             function initContactForm() {
+                 const form = document.getElementById('contactForm');
+                 const successMsg = document.getElementById('formSuccess');
+             
+                 if (!form) return;
+             
+                 form.addEventListener('submit', (e) => {
+                     e.preventDefault();
+             
+                     // Simular envio
+                     const btn = form.querySelector('button[type="submit"]');
+                     const originalText = btn.innerHTML;
+                     btn.innerHTML = '<i class="fas fa-spinner fa-spin text-xs"></i> Enviando...';
+                     btn.disabled = true;
+             
+                     setTimeout(() => {
+                         btn.innerHTML = originalText;
+                         btn.disabled = false;
+                         successMsg.classList.remove('hidden');
+                         form.reset();
+             
+                         // Esconder mensagem após 5 segundos
+                         setTimeout(() => {
+                             successMsg.classList.add('hidden');
+                         }, 5000);
+                     }, 2000);
+                 });
+             }
+             
+             /* ===========================
+                BOTÃO VOLTAR AO TOPO
+                =========================== */
+             function initBackToTop() {
+                 const btn = document.getElementById('backToTop');
+             
+                 window.addEventListener('scroll', () => {
+                     if (window.scrollY > 600) {
+                         btn.classList.add('visible');
+                     } else {
+                         btn.classList.remove('visible');
+                     }
+                 });
+             
+                 btn.addEventListener('click', () => {
+                     window.scrollTo({ top: 0, behavior: 'smooth' });
+                 });
+             }
+             
+             /* ===========================
+                PARTÍCULAS NO HERO (Canvas)
+                =========================== */
+             function initCanvasParticles() {
+                 const canvas = document.getElementById('heroCanvas');
+                 if (!canvas) return;
+             
+                 const ctx = canvas.getContext('2d');
+                 let particles = [];
+                 let animationId;
+             
+                 function resize() {
+                     canvas.width = window.innerWidth;
+                     canvas.height = window.innerHeight;
+                 }
+                 resize();
+                 window.addEventListener('resize', resize);
+             
+                 // Criar partículas
+                 const particleCount = Math.min(80, Math.floor(window.innerWidth / 20));
+                 const colors = ['rgba(6, 214, 160, 0.4)', 'rgba(0, 201, 219, 0.3)', 'rgba(139, 92, 246, 0.25)', 'rgba(255, 107, 53, 0.2)', 'rgba(251, 191, 36, 0.2)'];
+             
+                 for (let i = 0; i < particleCount; i++) {
+                     particles.push({
+                         x: Math.random() * canvas.width,
+                         y: Math.random() * canvas.height,
+                         vx: (Math.random() - 0.5) * 0.5,
+                         vy: (Math.random() - 0.5) * 0.5,
+                         radius: Math.random() * 2 + 0.5,
+                         color: colors[Math.floor(Math.random() * colors.length)],
+                         pulseSpeed: Math.random() * 0.02 + 0.005,
+                         pulsePhase: Math.random() * Math.PI * 2,
+                     });
+                 }
+             
+                 function drawParticles() {
+                     ctx.clearRect(0, 0, canvas.width, canvas.height);
+             
+                     particles.forEach((p, i) => {
+                         // Atualizar posição
+                         p.x += p.vx;
+                         p.y += p.vy;
+                         p.pulsePhase += p.pulseSpeed;
+             
+                         // Wraparound
+                         if (p.x < 0) p.x = canvas.width;
+                         if (p.x > canvas.width) p.x = 0;
+                         if (p.y < 0) p.y = canvas.height;
+                         if (p.y > canvas.height) p.y = 0;
+             
+                         // Pulso
+                         const pulse = 1 + Math.sin(p.pulsePhase) * 0.4;
+                         const r = Math.max(0.1, p.radius * pulse);
+             
+                         // Desenhar partícula
+                         ctx.beginPath();
+                         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+                         ctx.fillStyle = p.color;
+                         ctx.fill();
+             
+                         // Conectar partículas próximas
+                         for (let j = i + 1; j < particles.length; j++) {
+                             const p2 = particles[j];
+                             const dx = p.x - p2.x;
+                             const dy = p.y - p2.y;
+                             const dist = Math.sqrt(dx * dx + dy * dy);
+             
+                             if (dist < 120) {
+                                 const alpha = (1 - dist / 120) * 0.12;
+                                 ctx.beginPath();
+                                 ctx.moveTo(p.x, p.y);
+                                 ctx.lineTo(p2.x, p2.y);
+                                 ctx.strokeStyle = `rgba(6, 214, 160, ${alpha})`;
+                                 ctx.lineWidth = 0.5;
+                                 ctx.stroke();
+                             }
+                         }
+                     });
+             
+                     animationId = requestAnimationFrame(drawParticles);
+                 }
+             
+                 drawParticles();
+             
+                 // Pausar quando não visível
+                 const observer = new IntersectionObserver((entries) => {
+                     entries.forEach(entry => {
+                         if (entry.isIntersecting) {
+                             if (!animationId) drawParticles();
+                         } else {
+                             cancelAnimationFrame(animationId);
+                             animationId = null;
+                         }
+                     });
+                 }, { threshold: 0.1 });
+             
+                 observer.observe(canvas);
+             }
+             
+             /* ===========================
+                GALERIA HOVER PARALLAX
+                =========================== */
+             function initGalleryHover() {
+                 const items = document.querySelectorAll('.gallery-item');
+             
+                 items.forEach(item => {
+                     const img = item.querySelector('img');
+                     if (!img) return;
+             
+                     item.addEventListener('mousemove', (e) => {
+                         const rect = item.getBoundingClientRect();
+                         const x = (e.clientX - rect.left) / rect.width - 0.5;
+                         const y = (e.clientY - rect.top) / rect.height - 0.5;
+             
+                         gsap.to(img, {
+                             x: x * -15,
+                             y: y * -15,
+                             scale: 1.1,
+                             duration: 0.4,
+                             ease: 'power2.out',
+                         });
+                     });
+             
+                     item.addEventListener('mouseleave', () => {
+                         gsap.to(img, {
+                             x: 0,
+                             y: 0,
+                             scale: 1,
+                             duration: 0.6,
+                             ease: 'power3.out',
+                         });
+                     });
+                 });
+             }
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== BOTÃO WHATSAPP FLUTUANTE ========== -->
+    <a href="https://wa.me/5545999990000" target="_blank" id="whatsappBtn" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-2xl shadow-green-500/30 hover:scale-110 transition-all duration-300 cursor-pointer">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- ========== BOTÃO VOLTAR AO TOPO ========== -->
+    <button id="backToTop" class="fixed bottom-6 left-6 z-50 w-12 h-12 bg-white/[0.06] hover:bg-brand-teal border border-white/10 hover:border-brand-teal rounded-full flex items-center justify-center text-white/40 hover:text-brand-dark transition-all duration-300 opacity-0 translate-y-4 pointer-events-none cursor-pointer backdrop-blur-sm">
+        <i class="fas fa-arrow-up text-sm"></i>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
